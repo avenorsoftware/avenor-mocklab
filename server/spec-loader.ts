@@ -1,3 +1,5 @@
+import { safeFetch } from "./network-policy";
+
 const maxSpecBytes = 2 * 1024 * 1024;
 
 export async function fetchSpec(sourceUrl: string) {
@@ -8,11 +10,7 @@ export async function fetchSpec(sourceUrl: string) {
     throw new Error("Enter a valid OpenAPI URL");
   }
 
-  if (!["http:", "https:"].includes(url.protocol)) {
-    throw new Error("Only HTTP and HTTPS URLs are supported");
-  }
-
-  const response = await fetch(url, {
+  const response = await safeFetch(url, {
     headers: { accept: "application/yaml, application/json, text/yaml, text/plain, */*" },
     signal: AbortSignal.timeout(10_000)
   });

@@ -50,7 +50,7 @@ Select an operation in the interface to change its status code or latency before
 
 ## Import an OpenAPI document
 
-Paste a YAML/JSON document into the editor or enter a direct HTTP/HTTPS URL above it. Remote documents are limited to 2 MB and requests time out after 10 seconds.
+Paste a YAML/JSON document into the editor or enter a direct HTTP/HTTPS URL above it. Remote documents are limited to 2 MB and requests time out after 10 seconds. Private and local network targets are blocked by default; set `ALLOW_PRIVATE_NETWORK=true` only when you intentionally need to import from a trusted local service.
 
 ## Docker
 

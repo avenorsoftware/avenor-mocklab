@@ -1,4 +1,5 @@
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -22,6 +23,7 @@ type LogEntry = {
 
 const logs: LogEntry[] = [];
 const app = express();
+app.use(rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: "draft-8", legacyHeaders: false }));
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/api/state", (_request, response) => {
