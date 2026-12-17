@@ -155,37 +155,48 @@ function App() {
         <div className="brand">
           <div className="brand-mark">A</div>
           <div>
-            <strong>Avenor MockLab</strong>
-            <span>OpenAPI failure-scenario studio</span>
+            <strong>Avenor</strong>
+            <span>MockLab</span>
           </div>
         </div>
-        <div className="server-status"><i /> Local server · :8787</div>
-        <a className="ghost-button" href="https://github.com/avenorsoftware" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <nav className="topnav">
+          <span className="server-status"><i /> Server running</span>
+          <a href="#workspace">Workspace</a>
+          <a href="https://github.com/avenorsoftware" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
       </header>
 
       <main>
         <section className="hero">
           <div>
-            <div className="eyebrow">LOCAL-FIRST · NO API KEYS</div>
-            <h1>Break your API<br /><em>before users do.</em></h1>
-            <p>Turn any OpenAPI document into a live mock server. Simulate latency, failures and edge cases without touching production.</p>
+            <div className="product-label">OpenAPI mock server</div>
+            <h1>Test API behavior without waiting for a backend</h1>
+            <p>Load an OpenAPI document, configure response scenarios, and call the generated endpoints from one local workspace.</p>
           </div>
           <div className="metrics">
-            <Metric label="Operations" value={operations.length} />
+            <Metric label="Routes" value={operations.length} />
             <Metric label="Requests" value={logs.length} />
-            <Metric label="Failures" value={errorCount} accent={errorCount > 0} />
+            <Metric label="Errors" value={errorCount} accent={errorCount > 0} />
           </div>
+        </section>
+
+        <section className="workspace-heading" id="workspace">
+          <div>
+            <h2>Workspace</h2>
+            <p>Sample Store API</p>
+          </div>
+          <span>Changes apply immediately</span>
         </section>
 
         <section className="workspace-grid">
           <aside className="panel spec-panel">
-            <PanelHeader number="01" title="OpenAPI source" badge="YAML / JSON" />
+            <PanelHeader title="OpenAPI source" badge="YAML or JSON" />
             <textarea value={source} onChange={(event) => setSource(event.target.value)} spellCheck={false} />
             <button className="primary-button" onClick={loadSpec} disabled={busy}>{busy ? "Loading…" : "Load specification"}</button>
           </aside>
 
           <section className="panel operations-panel">
-            <PanelHeader number="02" title="Operations" badge={`${operations.length} routes`} />
+            <PanelHeader title="Operations" badge={`${operations.length} routes`} />
             <div className="operation-list">
               {operations.map((operation) => (
                 <button
@@ -202,7 +213,7 @@ function App() {
           </section>
 
           <section className="panel scenario-panel">
-            <PanelHeader number="03" title="Scenario" badge="Live" />
+            <PanelHeader title="Response scenario" badge="Live" />
             {selected ? (
               <>
                 <div className="selected-route">
@@ -218,7 +229,7 @@ function App() {
                 <label>Artificial latency <strong>{rule.delay} ms</strong></label>
                 <input type="range" min="0" max="3000" step="100" value={rule.delay} onChange={(event) => saveRule({ ...rule, delay: Number(event.target.value) })} />
                 <div className="latency-scale"><span>Instant</span><span>3 seconds</span></div>
-                <button className="run-button" onClick={runRequest} disabled={busy}>▶ Run mock request</button>
+                <button className="run-button" onClick={runRequest} disabled={busy}>Run request</button>
               </>
             ) : <div className="empty-state">Load a specification to begin.</div>}
           </section>
@@ -226,11 +237,11 @@ function App() {
 
         <section className="bottom-grid">
           <div className="panel response-panel">
-            <PanelHeader number="04" title="Response inspector" badge={notice} />
+            <PanelHeader title="Response" badge={notice} />
             <pre>{result}</pre>
           </div>
           <div className="panel log-panel">
-            <PanelHeader number="05" title="Request log" badge={`${logs.length} events`} />
+            <PanelHeader title="Recent requests" badge={`${logs.length} events`} />
             <div className="log-table">
               {logs.length === 0 ? <div className="empty-state">Requests will appear here in real time.</div> : logs.slice(0, 6).map((log) => (
                 <div className="log-row" key={log.id}>
@@ -242,13 +253,13 @@ function App() {
           </div>
         </section>
       </main>
-      <footer><span>Built by Avenor Software</span><span>MIT-ready · Self-hostable · Zero telemetry</span></footer>
+      <footer><span>Avenor MockLab</span><span>Local-first and self-hosted</span></footer>
     </div>
   );
 }
 
-function PanelHeader({ number, title, badge }: { number: string; title: string; badge: string }) {
-  return <div className="panel-header"><span>{number}</span><h2>{title}</h2><b>{badge}</b></div>;
+function PanelHeader({ title, badge }: { title: string; badge: string }) {
+  return <div className="panel-header"><h2>{title}</h2><b>{badge}</b></div>;
 }
 
 function Metric({ label, value, accent }: { label: string; value: number; accent?: boolean }) {
