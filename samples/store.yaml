@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Avenor Store API
+  version: 1.0.0
+paths:
+  /products:
+    get:
+      summary: List products
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer, example: 101 }
+                    name: { type: string, example: Aurora Keyboard }
+                    price: { type: number, example: 129.9 }
+                    inStock: { type: boolean, example: true }
+  /products/{id}:
+    get:
+      summary: Get a product
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              example:
+                id: 101
+                name: Aurora Keyboard
+                price: 129.9
+                inStock: true
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              example: { error: Product not found }
+  /orders:
+    post:
+      summary: Create an order
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              example:
+                id: ord_demo_42
+                status: accepted
+                total: 129.9
