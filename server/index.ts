@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { MockEngine } from "./mock-engine";
+import { fetchSpec } from "./spec-loader";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -38,6 +39,17 @@ app.post("/api/spec", (request, response) => {
     response.json({ operations, rules: Object.fromEntries(engine.rules) });
   } catch (error) {
     response.status(400).json({ error: error instanceof Error ? error.message : "Invalid OpenAPI document" });
+  }
+});
+
+app.post("/api/spec-url", async (request, response) => {
+  try {
+    const source = await fetchSpec(String(request.body?.url ?? ""));
+    const operations = engine.load(source);
+    logs.splice(0, logs.length);
+    response.json({ source, operations, rules: Object.fromEntries(engine.rules) });
+  } catch (error) {
+    response.status(400).json({ error: error instanceof Error ? error.message : "Could not load OpenAPI URL" });
   }
 });
 

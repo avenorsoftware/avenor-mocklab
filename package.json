@@ -1,6 +1,7 @@
 {
   "name": "avenor-mocklab",
   "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
   "private": false,
   "type": "module",
   "description": "A local-first OpenAPI mock server and failure-scenario lab.",

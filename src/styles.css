@@ -70,7 +70,13 @@ h1 { max-width: 720px; margin: 0; color: #101828; font-size: clamp(32px, 4vw, 48
 .panel-header { min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); }
 .panel-header h2 { font-size: 13px; margin: 0; font-weight: 700; }
 .panel-header b { margin-left: auto; color: var(--muted); background: var(--panel-soft); border: 1px solid #e8ecf0; border-radius: 5px; padding: 4px 7px; font-size: 9px; font-weight: 650; max-width: 185px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.spec-panel textarea { display: block; width: calc(100% - 24px); height: 360px; margin: 12px; resize: none; color: #334155; background: #f8fafc; border: 1px solid var(--line); border-radius: 7px; outline: none; padding: 14px; font: 11px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.url-import { display: flex; gap: 7px; margin: 12px 12px 0; }
+.url-import input { min-width: 0; flex: 1; height: 35px; padding: 0 10px; color: #344054; background: #fff; border: 1px solid var(--line-strong); border-radius: 7px; outline: 0; font: 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.url-import input:focus { border-color: #93b4f7; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+.url-import button { padding: 0 12px; color: #27364f; background: #f4f6f8; border: 1px solid var(--line-strong); border-radius: 7px; font-size: 10px; font-weight: 700; }
+.url-import button:hover { background: #e9edf2; }
+.url-import button:disabled { opacity: .55; }
+.spec-panel textarea { display: block; width: calc(100% - 24px); height: 313px; margin: 10px 12px 12px; resize: none; color: #334155; background: #f8fafc; border: 1px solid var(--line); border-radius: 7px; outline: none; padding: 14px; font: 11px/1.62 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .spec-panel textarea:focus { border-color: #93b4f7; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
 .primary-button, .run-button { width: calc(100% - 24px); margin: 0 12px 12px; border: 0; border-radius: 7px; padding: 11px 13px; font-size: 12px; font-weight: 700; }
 .primary-button { color: #fff; background: var(--blue); }

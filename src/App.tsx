@@ -68,6 +68,7 @@ const methodColors: Record<string, string> = {
 
 function App() {
   const [source, setSource] = useState(starterSpec);
+  const [specUrl, setSpecUrl] = useState("");
   const [operations, setOperations] = useState<Operation[]>([]);
   const [rules, setRules] = useState<Record<string, Rule>>({});
   const [logs, setLogs] = useState<LogEntry[]>([]);
@@ -111,6 +112,34 @@ function App() {
       setNotice(`${payload.operations.length} operations loaded`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not load spec");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadSpecFromUrl() {
+    if (!specUrl.trim()) {
+      setNotice("Enter an OpenAPI URL");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const response = await fetch("/api/spec-url", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: specUrl.trim() })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error);
+      setSource(payload.source);
+      setOperations(payload.operations);
+      setRules(payload.rules);
+      setLogs([]);
+      setSelectedKey(payload.operations[0]?.key ?? "");
+      setNotice(`${payload.operations.length} operations imported`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not import URL");
     } finally {
       setBusy(false);
     }
@@ -191,6 +220,16 @@ function App() {
         <section className="workspace-grid">
           <aside className="panel spec-panel">
             <PanelHeader title="OpenAPI source" badge="YAML or JSON" />
+            <div className="url-import">
+              <input
+                type="url"
+                value={specUrl}
+                onChange={(event) => setSpecUrl(event.target.value)}
+                placeholder="https://example.com/openapi.yaml"
+                aria-label="OpenAPI document URL"
+              />
+              <button onClick={loadSpecFromUrl} disabled={busy}>Import</button>
+            </div>
             <textarea value={source} onChange={(event) => setSource(event.target.value)} spellCheck={false} />
             <button className="primary-button" onClick={loadSpec} disabled={busy}>{busy ? "Loading…" : "Load specification"}</button>
           </aside>
